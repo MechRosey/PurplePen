@@ -81,6 +81,8 @@ namespace PurplePen
         Map map;                // The map to draw. (OCAD maps only)
 
         PdfMapFile pdfMapFile;  // pdfMapFile (PDF maps only)
+        RealWorldCoords pdfRealWorldCoords;  // Georeferencing from adjacent KMZ (PDF maps only)
+        double pdfMapScale;                  // Map scale for KMZ-georeferenced PDF maps
 
         CourseLayout course;    // The course to display.
         Map courseMap;              // The courses, rendered into a map.
@@ -338,6 +340,8 @@ namespace PurplePen
             get {
                 if (mapType == MapType.OCAD && map != null)
                     return new CoordinateMapper(map);
+                else if (pdfRealWorldCoords != null)
+                    return new CoordinateMapper(pdfRealWorldCoords, pdfMapScale);
                 else
                     return null;
             }
@@ -552,8 +556,18 @@ namespace PurplePen
                 Debug.Fail("bad maptype");
             }
 
+            pdfRealWorldCoords = null;  // Clear any previous PDF georeferencing.
+
             UpdateDimmedBitmap();
             RaiseChanged();        // redraw everything.
+        }
+
+        // Set georeferencing for a PDF map from an adjacent KMZ file.
+        // Call after SetMapFile when the map is a PDF and a matching KMZ exists.
+        public void SetPdfGeoReferencing(RealWorldCoords coords, double mapScale)
+        {
+            pdfRealWorldCoords = coords;
+            pdfMapScale = mapScale;
         }
 
 

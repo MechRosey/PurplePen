@@ -278,6 +278,23 @@ namespace PurplePen
                 // Update the map dpi from the event.
                 if (MapType == MapType.Bitmap)
                     mapDisplay.Dpi = this.MapDpi;
+
+                // For PDF maps, check for an adjacent KMZ file and synthesise georeferencing.
+                if (MapType == MapType.PDF && MapFileName != null) {
+                    string kmzPath = KmzGeoReferencer.FindAdjacentKmz(MapFileName);
+                    if (kmzPath != null) {
+                        KmzLatLonBox latLonBox = KmzGeoReferencer.ExtractLatLonBox(kmzPath);
+                        if (latLonBox != null) {
+                            Event ev = eventDB.GetEvent();
+                            double widthMm, heightMm;
+                            KmzGeoReferencer.PageSizeToMm(ev.printArea.pageWidth, ev.printArea.pageHeight,
+                                ev.printArea.pageLandscape, out widthMm, out heightMm);
+                            RealWorldCoords coords = KmzGeoReferencer.SynthesiseRealWorldCoords(
+                                latLonBox, widthMm, heightMm, (int)ev.mapScale);
+                            mapDisplay.SetPdfGeoReferencing(coords, ev.mapScale);
+                        }
+                    }
+                }
             }
             else {
                 // Display no map.

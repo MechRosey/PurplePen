@@ -30,6 +30,11 @@
   <ItemGroup>
     <None Remove="swopsamples.dat" />
   </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
   
   <ItemGroup>
     <Content Include="symbols.xml">

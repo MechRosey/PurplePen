@@ -331,6 +331,29 @@ namespace PurplePen
             }
         }
 
+        // Constructor for use with externally-synthesised RealWorldCoords (e.g. from KMZ georeferencing).
+        public CoordinateMapper(RealWorldCoords coords, double scale)
+        {
+            if (coords == null)
+                throw new ArgumentNullException("coords");
+
+            mapScale = scale;
+            realWorldCoords = coords;
+
+            if (!realWorldCoords.RealWorldOn && realWorldCoords.RealWorldAngle == 0 && realWorldCoords.RealWorldOffsetX == 0 && realWorldCoords.RealWorldOffsetY == 0) {
+                hasRealWorldCoords = false;
+                mapProjectionType = MapProjectionType.None;
+            }
+            else {
+                hasRealWorldCoords = true;
+                gridScaleFactor = realWorldCoords.GridScaleFactor;
+                mapProjectionType = realWorldCoords.ProjectionType;
+                if (mapProjectionType == MapProjectionType.Known) {
+                    SetupProjection(realWorldCoords.Proj4String);
+                }
+            }
+        }
+
         public bool HasRealWorldCoords
         {
             get { return hasRealWorldCoords; }
