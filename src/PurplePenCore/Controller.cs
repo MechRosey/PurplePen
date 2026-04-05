@@ -1559,7 +1559,7 @@ namespace PurplePen
             return success;
         }
 
-        // Import controls from a KML file into the current event.
+        // Import controls from a KML file, replacing all existing controls.
         // Returns the number of controls imported, or -1 on failure.
         public int ImportKmlFile(string kmlPath)
         {
@@ -1577,6 +1577,13 @@ namespace PurplePen
 
             undoMgr.BeginCommand(8200, "Import KML");
 
+            // Remove all existing controls (and their course/leg references).
+            List<Id<ControlPoint>> existingIds = new List<Id<ControlPoint>>(eventDB.AllControlPointIds);
+            foreach (Id<ControlPoint> id in existingIds) {
+                ChangeEvent.RemoveControl(eventDB, id);
+            }
+
+            // Add the imported controls.
             foreach (ControlPoint control in controls) {
                 eventDB.AddControlPoint(control);
             }
