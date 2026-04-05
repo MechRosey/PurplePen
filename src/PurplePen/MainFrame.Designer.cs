@@ -105,6 +105,7 @@ namespace PurplePen
             this.createXmlMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.createGPXFileMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.createKMLFileMenu = new System.Windows.Forms.ToolStripMenuItem();
+            this.importKMLFileMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
             this.printDescriptionsMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.printPunchCardsMenu = new System.Windows.Forms.ToolStripMenuItem();
@@ -561,6 +562,7 @@ namespace PurplePen
             this.createXmlMenu,
             this.createGPXFileMenu,
             this.createKMLFileMenu,
+            this.importKMLFileMenu,
             this.toolStripMenuItem1,
             this.printDescriptionsMenu,
             this.printPunchCardsMenu,
@@ -676,6 +678,13 @@ namespace PurplePen
             this.createKMLFileMenu.Name = "createKMLFileMenu";
             resources.ApplyResources(this.createKMLFileMenu, "createKMLFileMenu");
             this.createKMLFileMenu.Click += new System.EventHandler(this.createKmlFilesMenu_Click);
+            //
+            // importKMLFileMenu
+            //
+            this.importKMLFileMenu.Name = "importKMLFileMenu";
+            this.importKMLFileMenu.Size = new System.Drawing.Size(258, 22);
+            this.importKMLFileMenu.Text = "Import &KML File...";
+            this.importKMLFileMenu.Click += new System.EventHandler(this.importKmlFileMenu_Click);
             // 
             // toolStripMenuItem1
             // 
@@ -2385,6 +2394,7 @@ namespace PurplePen
         private System.Windows.Forms.ToolStripMenuItem createRouteReviewFilesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem createRouteGadgetFilesMenu;
         private System.Windows.Forms.ToolStripMenuItem createKMLFileMenu;
+        private System.Windows.Forms.ToolStripMenuItem importKMLFileMenu;
         private System.Windows.Forms.ToolStripMenuItem moveAllControlsMenu;
         private System.Windows.Forms.ToolStripMenuItem addMapFlipMenuItem;
         private System.Windows.Forms.ToolStripMenuItem mapFlipMenuItem;

@@ -1559,6 +1559,33 @@ namespace PurplePen
             return success;
         }
 
+        // Import controls from a KML file into the current event.
+        // Returns the number of controls imported, or -1 on failure.
+        public int ImportKmlFile(string kmlPath)
+        {
+            string msg;
+            if (!CanExportGpxOrKml(out msg)) {
+                return -1;
+            }
+
+            List<KmlPlacemark> placemarks = ImportKml.ParseKml(kmlPath);
+            if (placemarks.Count == 0)
+                return 0;
+
+            CoordinateMapper coordinateMapper = mapDisplay.CoordinateMapper;
+            List<ControlPoint> controls = ImportKml.ConvertToControlPoints(placemarks, coordinateMapper);
+
+            undoMgr.BeginCommand(8200, "Import KML");
+
+            foreach (ControlPoint control in controls) {
+                eventDB.AddControlPoint(control);
+            }
+
+            undoMgr.EndCommand(8200);
+
+            return controls.Count;
+        }
+
         // Get the list of files that will be overwritteing by creating KML files
         public List<string> OverwritingKmlFiles(ExportKmlSettings creationSettings)
         {

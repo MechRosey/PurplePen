@@ -2767,6 +2767,30 @@ namespace PurplePen
             createKmlFilesDialog.Dispose();
         }
 
+        private void importKmlFileMenu_Click(object sender, EventArgs e)
+        {
+            // Check georeferencing is available.
+            string message;
+            if (!controller.CanExportGpxOrKml(out message)) {
+                ErrorMessage(message);
+                return;
+            }
+
+            // Show file open dialog.
+            using (OpenFileDialog openDialog = new OpenFileDialog()) {
+                openDialog.Filter = "KML files (*.kml)|*.kml|All files (*.*)|*.*";
+                openDialog.Title = "Import KML File";
+                openDialog.DefaultExt = "kml";
+
+                if (openDialog.ShowDialog(this) == DialogResult.OK) {
+                    int count = controller.ImportKmlFile(openDialog.FileName);
+                    if (count >= 0) {
+                        InfoMessage(string.Format("{0} control(s) imported.", count), "Import KML");
+                    }
+                }
+            }
+        }
+
         private void createImageFilesMenu_Click(object sender, EventArgs e)
         {
             // Get the settings for the dialog. If we've previously show the dialog, then
