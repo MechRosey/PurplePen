@@ -416,5 +416,44 @@ namespace PurplePen
 
             return true;
         }
+
+        // Convert WGS84 lat/long to paper coordinate. Inverse of GetLatLong.
+        public bool GetPaperCoord(double latitude, double longitude, out PointF paperCoord)
+        {
+            paperCoord = new PointF();
+
+            if (!hasRealWorldCoords || mapProjectionType != MapProjectionType.Known)
+                return false;
+
+            try {
+                // Reproject WGS84 to map projection.
+                double[] xy = { longitude, latitude };
+                double[] z = { 1 };
+                Reproject.ReprojectPoints(xy, z, wgs1984Projection, mapProjection, 0, 1);
+                double realX = xy[0];
+                double realY = xy[1];
+
+                // Inverse of GetRealWorld: subtract offset, inverse rotate, divide by scale.
+                realX -= realWorldCoords.RealWorldOffsetX;
+                realY -= realWorldCoords.RealWorldOffsetY;
+                realX += realWorldCoords.RealWorldLocalOffsetX;
+                realY += realWorldCoords.RealWorldLocalOffsetY;
+
+                double ang = (-realWorldCoords.RealWorldAngle * Math.PI) / 180.0;
+                double cosA = Math.Cos(ang);
+                double sinA = Math.Sin(ang);
+                double scaleFactor = gridScaleFactor * mapScale / 1000.0;
+
+                double scaledX =  realX * cosA + realY * sinA;
+                double scaledY = -realX * sinA + realY * cosA;
+
+                paperCoord = new PointF((float)(scaledX / scaleFactor), (float)(scaledY / scaleFactor));
+            }
+            catch (ProjectionException) {
+                return false;
+            }
+
+            return true;
+        }
     }
 }
