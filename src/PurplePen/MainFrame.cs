@@ -2784,8 +2784,8 @@ namespace PurplePen
 
                 if (openDialog.ShowDialog(this) == DialogResult.OK) {
                     int count = controller.ImportKmlFile(openDialog.FileName);
-                    if (count >= 0) {
-                        InfoMessage(string.Format("{0} control(s) imported.", count), "Import KML");
+                    if (count >= 0) { 
+                        InfoMessage(string.Format("{0} control(s) imported.", count));
                     }
                 }
             }
