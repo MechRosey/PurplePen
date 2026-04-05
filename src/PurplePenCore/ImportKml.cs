@@ -84,10 +84,32 @@ namespace PurplePen
                     continue;
 
                 ControlPoint control = new ControlPoint(placemark.Kind, placemark.Code, paperCoord);
+                InitialiseDefaultSymbols(control);
                 controls.Add(control);
             }
 
             return controls;
+        }
+
+        // Set default symbol IDs so the description formatter doesn't crash on null lookups.
+        private static void InitialiseDefaultSymbols(ControlPoint control)
+        {
+            switch (control.kind) {
+                case ControlPointKind.Start:
+                case ControlPointKind.MapExchange:
+                    // symbolIds[0] is the start symbol directive (not displayed for start in "all controls")
+                    // Remaining slots (C-H) are null — that's fine, they're optional.
+                    break;
+
+                case ControlPointKind.Finish:
+                    // "14.3" = standard finish (no flagging)
+                    control.symbolIds[0] = "14.3";
+                    break;
+
+                case ControlPointKind.Normal:
+                    // symbolIds has 6 slots for columns C-H, all null is fine for normal controls.
+                    break;
+            }
         }
 
         // Classify a placemark name into a ControlPointKind and extract the code.
